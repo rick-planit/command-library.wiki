@@ -1,4 +1,4 @@
-# 리눅스 일반계정으로 443, 80 (well known) port 열기
+### 리눅스 일반계정으로 443, 80 (well known) port 열기
 
 Linux에서 일반 계정으로 Tomcat을 80이나 443과 같은 낮은 포트로 실행하려면 몇 가지 방법을 사용할 수 있습니다. 이러한 포트는 일반적으로 루트 사용자만 사용할 수 있기 때문에 추가 설정이 필요합니다.
 
@@ -8,13 +8,13 @@ iptables 또는 firewalld를 사용하여 80 또는 443 포트를 고급 포트(
 
 예제: iptables를 사용하는 방법
 
-### 80번 포트를 8080번으로 전달
+- 80번 포트를 8080번으로 전달
 sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-port 8080
 
-### 443번 포트를 8443번으로 전달
+- 443번 포트를 8443번으로 전달
 sudo iptables -t nat -A PREROUTING -p tcp --dport 443 -j REDIRECT --to-port 8443
 
-### 변경사항 저장
+- 변경사항 저장
 sudo apt-get install iptables-persistent
 sudo netfilter-persistent save
 
